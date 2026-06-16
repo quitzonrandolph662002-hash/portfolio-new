@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: auto; /* lenis handles smooth scroll */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: theme("colors.paper");
+  color: theme("colors.ink");
+  font-family: theme("fontFamily.body");
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* Hide native cursor on devices that support custom cursor */
+@media (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: theme("colors.sage");
+  color: theme("colors.paper");
+}
+
+/* Clean, no grain — minimal aesthetic */
+
+.text-stroke {
+  -webkit-text-stroke: 1px theme("colors.ink");
+  color: transparent;
+}
+
+.text-stroke-light {
+  -webkit-text-stroke: 1px theme("colors.paper");
+  color: transparent;
+}
+
+/* Thin marquee divider */
+.edge {
+  border-top: 1px solid rgba(22, 19, 15, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
